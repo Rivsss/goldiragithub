@@ -1,0 +1,28 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "goldirablueprint-next",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    { "binding": "WORKER_SELF_REFERENCE", "service": "goldirablueprint-next" }
+  ],
+  "r2_buckets": [
+    // Create once with: npx wrangler r2 bucket create goldirablueprint-next-cache
+    { "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "goldirablueprint-next-cache" }
+  ],
+  "vars": {
+    // Public site address (what visitors type).
+    "SITE_URL": "https://goldirablueprint.com",
+    // Where WordPress is reachable. Change to the new hostname (e.g.
+    // https://cms.goldirablueprint.com) when the domain moves to this Worker.
+    "WP_ORIGIN": "https://goldirablueprint.com",
+    // Seconds before WordPress data is re-fetched.
+    "REVALIDATE_SECONDS": "300"
+  },
+  "observability": { "enabled": true }
+}
